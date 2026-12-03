@@ -21,7 +21,6 @@
 
   --font-display: 'Cormorant Garamond', 'Playfair Display', serif;
   --font-arabic:  'Noto Naskh Arabic', serif;
-  --font-tamil:   'Noto Sans Tamil', sans-serif;
 
   --ease: cubic-bezier(.22,.61,.36,1);
 }
@@ -194,9 +193,10 @@ a{ color:inherit; }
   text-shadow:0 1px 3px rgba(40,14,70,0.85), 0 0 14px rgba(40,14,70,0.65);
   padding:8px 10px;
   font-family:var(--font-display);
-  font-size:16px;
+  font-size:clamp(13px,4vw,16px);
   font-weight:700;
-  letter-spacing:0.28em;
+  letter-spacing:0.22em;
+  white-space:nowrap;
   text-transform:uppercase;
   cursor:pointer;
   opacity:0;
@@ -294,11 +294,19 @@ h1,h2,h3{ margin:0; font-weight:500; }
   direction:rtl;
 }
 .monogram{
-  font-size:15px;
-  letter-spacing:0.5em;
-  color:var(--ink-faint);
-  margin-bottom:26px;
+  margin:-6px auto 14px;
+  width:min(176px,46vw);
 }
+.monogram-logo{ display:block; width:100%; height:auto; overflow:visible; }
+.mono-letters text{
+  font-family:var(--font-display);
+  font-size:128px;
+  font-weight:500;
+  text-anchor:middle;
+  fill:var(--copper-deep);
+}
+.mono-flourish path{ stroke:var(--copper); stroke-width:1.8; }
+.mono-gap path{ stroke:#F1E8F8; stroke-width:5.5; }
 .hero-names{
   font-size:clamp(40px,11vw,58px);
   line-height:1.15;
@@ -329,18 +337,24 @@ h1,h2,h3{ margin:0; font-weight:500; }
 }
 .scroll-cue{
   position:absolute;
-  left:0; right:0; bottom:5%;
+  left:0; right:0; bottom:calc(18px + 46px + 16px);   /* clear of the music button */
   width:max-content;
   margin:0 auto;
-  font-size:12px;
+  padding:9px 18px 10px 22px;            /* extra left pad balances the trailing letter-spacing */
+  border-radius:999px;
+  background:rgba(247,241,251,0.82);
+  border:1px solid rgba(91,50,130,0.28);
+  box-shadow:0 6px 18px rgba(58,35,82,0.16);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  font-size:14px;
   font-weight:700;
-  letter-spacing:0.34em;
-  color:var(--copper-deep);
-  display:flex; flex-direction:column; align-items:center; gap:10px;
+  letter-spacing:0.24em;
+  white-space:nowrap;
+  color:#2E1846;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
   z-index:2;
-  text-shadow:0 0 10px rgba(247,241,251,0.95), 0 0 18px rgba(247,241,251,0.9);
 }
-.scroll-cue span{ font-size:15px; animation:bob 2.4s ease-in-out infinite; }
+.scroll-cue span{ font-size:18px; line-height:1; color:var(--copper-deep); animation:bob 2.4s ease-in-out infinite; }
 @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(6px);} }
 
 /* ============================================================
@@ -375,7 +389,7 @@ h1,h2,h3{ margin:0; font-weight:500; }
   background-image:url('/assets/images/two-souls-bg.jpg');
   background-size:cover;
   background-position:center center;
-  padding:150px 26px;
+  padding:130px 26px 150px;
   min-height:80vh;
   display:flex; align-items:center; justify-content:center;
 }
@@ -559,15 +573,49 @@ h1,h2,h3{ margin:0; font-weight:500; }
 .cd-note{ margin-top:22px; font-style:italic; font-size:15px; letter-spacing:0.06em; color:var(--ink-soft); }
 
 /* ============================================================
-   WELCOME / TIMES / TAMIL LINE
+   WELCOME / TIMES / IN SHA' ALLAH / VERSE / CLOSING MESSAGE
 ============================================================ */
 .welcome-lead{ margin-top:6px; margin-bottom:6px; font-style:italic; }
 .welcome-names{ margin:0 auto; max-width:300px; font-size:20px; line-height:1.6; font-weight:700; color:var(--copper-deep); letter-spacing:0.02em; }
 .wedding-time{ font-size:14px; letter-spacing:0.08em; color:var(--ink-soft); margin:-18px 0 34px; font-weight:700; }
 .jtime{ font-size:14px; letter-spacing:0.12em; color:var(--ink-soft); margin-bottom:10px; font-weight:700; }
-.closing-tamil{
-  font-family:var(--font-tamil);
-  font-size:17px; line-height:1.9; font-weight:500;
+.closing-msg{
+  font-style:italic;
+  font-size:19px; line-height:1.7; font-weight:600;
   color:var(--copper-deep);
-  max-width:330px; margin:0 auto 22px;
+  max-width:330px; margin:4px auto 22px;
+}
+.inshallah{
+  font-family:var(--font-arabic);
+  font-size:21px; line-height:1.6; font-weight:700;
+  color:var(--copper);
+  margin:-22px 0 14px;
+}
+.jstop-card .inshallah{ font-size:18px; margin:0 0 4px; }
+.ts-divider{ margin:36px auto 28px; }
+.ts-verse{
+  margin:0 auto; max-width:340px;
+  padding:22px 20px 20px;
+  background:rgba(247,241,251,0.8);
+  border:1px solid var(--copper-line);
+  border-radius:8px;
+  box-shadow:0 14px 34px rgba(58,35,82,0.10);
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+}
+.ts-verse-ar{
+  font-family:var(--font-arabic);
+  font-size:20px; line-height:2.05; font-weight:500;
+  color:var(--copper-deep);
+  margin:0 0 14px;
+}
+.ts-verse-en{
+  margin:0;
+  font-style:italic;
+  font-size:16.5px; line-height:1.65; font-weight:600;
+  color:var(--ink-soft);
+}
+.ts-verse-ref{
+  margin-top:14px;
+  font-size:12px; letter-spacing:0.3em; text-transform:uppercase; font-weight:700;
+  color:var(--ink-faint);
 }

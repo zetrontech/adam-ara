@@ -1,12 +1,17 @@
 // Markup of the invitation. Wording comes from data.js.
 import { W } from './data.js'
 import Countdown from './Countdown.jsx'
+import Monogram from './Monogram.jsx'
 
 const Pin = () => (
   <svg className="jpin" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M12 21s7-7.58 7-12a7 7 0 10-14 0c0 4.42 7 12 7 12z" stroke="currentColor" strokeWidth="1.4"></path>
     <circle cx="12" cy="9" r="2.4" stroke="currentColor" strokeWidth="1.4"></circle>
   </svg>
+)
+
+const Inshallah = ({ className = '' }) => (
+  <div className={'inshallah ' + className} lang="ar" dir="rtl">{W.inshallah}</div>
 )
 
 export default function Page() {
@@ -22,20 +27,20 @@ export default function Page() {
         <img id="envelope-poster" className="gate-poster" src="assets/video/envelope-opening-poster.jpg" alt="" />
         <video id="envelope-video" src="assets/video/envelope-opening.mp4" poster="assets/video/envelope-opening-poster.jpg" muted playsInline preload="auto"></video>
         <div className="gate-veil"></div>
-        <button id="open-btn" aria-label="Open invitation">Open Invitation</button>
+        <button id="open-btn" aria-label="Tap to open the invitation">Tap to Open Invitation</button>
       </div>
 
       <div id="page">
         <section id="hero">
           <div className="inner">
             <div className="bismillah reveal">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
-            <div className="monogram reveal">A  |  A</div>
+            <div className="monogram reveal"><Monogram /></div>
             <h1 className="hero-names reveal">
-              {W.groom.toUpperCase()}
-              <span className="hero-amp">&amp;</span>
               {W.bride.toUpperCase()}
+              <span className="hero-amp">&amp;</span>
+              {W.groom.toUpperCase()}
             </h1>
-            <div className="hero-tagline reveal">Forever begins here</div>
+            <div className="hero-tagline reveal">{W.tagline}</div>
             <div className="hero-date reveal">{W.dateDots}</div>
           </div>
           <div className="scroll-cue reveal"><span>↓</span>SCROLL TO DISCOVER</div>
@@ -61,9 +66,9 @@ export default function Page() {
             <p className="invite-lead reveal">Together with their families,<br />we cordially invite you to the</p>
             <div className="invite-caps reveal">Wedding Ceremony</div>
             <p className="invite-lead reveal" style={{ marginBottom: 0 }}>of</p>
-            <h2 className="invite-name reveal">{W.groomFull}</h2>
-            <div className="invite-caps reveal" style={{ fontSize: 18, margin: '0 0 6px' }}>With</div>
             <h2 className="invite-name reveal">{W.brideFull}</h2>
+            <div className="invite-caps reveal" style={{ fontSize: 18, margin: '0 0 6px' }}>With</div>
+            <h2 className="invite-name reveal">{W.groomFull}</h2>
             <div className="divider reveal"></div>
             <p className="invite-lead reveal welcome-lead">Warmly welcomed by</p>
             <p className="welcome-names reveal">Mohd Iqbal &amp;<br />Pathurnisha Beevi Family</p>
@@ -74,10 +79,16 @@ export default function Page() {
           <div className="inner">
             <div className="ts-eyebrow reveal">Two Souls</div>
             <div className="ts-name reveal">
-              {W.groomFull}
-              <span className="ts-amp">&amp;</span>
               {W.brideFull}
+              <span className="ts-amp">&amp;</span>
+              {W.groomFull}
             </div>
+            <div className="divider reveal ts-divider"></div>
+            <figure className="ts-verse reveal">
+              <p className="ts-verse-ar" lang="ar" dir="rtl">{W.verse.arabic}</p>
+              <blockquote className="ts-verse-en">“{W.verse.english}”</blockquote>
+              <figcaption className="ts-verse-ref">{W.verse.ref}</figcaption>
+            </figure>
           </div>
           <div className="butterfly" style={{ bottom: '14%', left: '10%', width: '28px' }} id="bfly-souls"></div>
         </section>
@@ -85,6 +96,7 @@ export default function Page() {
         <section id="wedding">
           <div className="inner">
             <div className="wedding-title reveal">The Wedding</div>
+            <Inshallah className="reveal" />
             <div className="wedding-day reveal">{w.day}</div>
             <div className="wedding-month reveal">{w.month}</div>
             <div className="wedding-year reveal">{w.year}</div>
@@ -106,6 +118,7 @@ export default function Page() {
               <div className="jstop reveal">
                 <div className="jstop-card">
                   <span className="jnum">01</span>
+                  <Inshallah />
                   <div className="jdate">{m.date}</div>
                   <div className="jevent">Mehendi Night</div>
                   <div className="jtime">{m.weekday} · {m.time}</div>
@@ -116,6 +129,7 @@ export default function Page() {
               <div className="jstop reveal">
                 <div className="jstop-card">
                   <span className="jnum">02</span>
+                  <Inshallah />
                   <div className="jdate">{w.day} {w.month} {w.year}</div>
                   <div className="jevent">The Wedding</div>
                   <div className="jtime">{w.weekday} · {w.time}</div>
@@ -130,10 +144,16 @@ export default function Page() {
         <section id="closing">
           <div className="inner">
             <div className="butterfly" style={{ position: 'relative', margin: '0 auto 28px', width: '32px' }} id="bfly-closing"></div>
-            <div className="closing-names reveal">{W.groom} &amp; {W.bride}</div>
+            <div className="closing-names reveal">{W.bride} &amp; {W.groom}</div>
             <div className="closing-date reveal">{W.dateDots}</div>
-            <div className="closing-tamil reveal" lang="ta">{W.tamil}</div>
-            <div className="closing-tag reveal">Forever begins here</div>
+            <p className="closing-msg reveal">
+              {W.closingLines[0]}
+              <br />
+              {W.closingLines[1]}
+              <br />
+              {W.closingLines[2]}
+            </p>
+            <div className="closing-tag reveal">{W.tagline}</div>
           </div>
         </section>
       </div>
