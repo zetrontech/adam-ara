@@ -1,7 +1,7 @@
 // Markup of the invitation. Wording comes from data.js.
 import { W } from './data.js'
 import Countdown from './Countdown.jsx'
-import Monogram from './Monogram.jsx'
+import NameMark from './NameMark.jsx'
 
 const Pin = () => (
   <svg className="jpin" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -34,17 +34,12 @@ export default function Page() {
         <section id="hero">
           <div className="inner">
             <div className="bismillah reveal">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
-            <div className="monogram reveal"><Monogram /></div>
-            <h1 className="hero-names reveal">
-              {W.bride.toUpperCase()}
-              <span className="hero-amp">&amp;</span>
-              {W.groom.toUpperCase()}
-            </h1>
+            <NameMark />
             <div className="hero-tagline reveal">{W.tagline}</div>
             <div className="hero-date reveal">{W.dateDots}</div>
           </div>
           <div className="scroll-cue reveal"><span>↓</span>SCROLL TO DISCOVER</div>
-          <div className="butterfly bfly-drift" style={{ top: '16%', right: '12%', width: '34px' }} id="bfly-hero"></div>
+          <div className="butterfly bfly-drift" style={{ top: '50%', left: '7%', width: '34px' }} id="bfly-hero"></div>
         </section>
 
         <section id="countdown">
@@ -144,7 +139,7 @@ export default function Page() {
         <section id="closing">
           <div className="inner">
             <div className="butterfly" style={{ position: 'relative', margin: '0 auto 28px', width: '32px' }} id="bfly-closing"></div>
-            <div className="closing-names reveal">{W.bride} &amp; {W.groom}</div>
+            <div className="closing-names reveal">{W.bride} <span className="closing-amp">&amp;</span> {W.groom}</div>
             <div className="closing-date reveal">{W.dateDots}</div>
             <p className="closing-msg reveal">
               {W.closingLines[0]}

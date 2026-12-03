@@ -21,6 +21,7 @@
 
   --font-display: 'Cormorant Garamond', 'Playfair Display', serif;
   --font-arabic:  'Noto Naskh Arabic', serif;
+  --font-names:   'UnifrakturCook', 'Cormorant Garamond', serif;
 
   --ease: cubic-bezier(.22,.61,.36,1);
 }
@@ -278,13 +279,14 @@ h1,h2,h3{ margin:0; font-weight:500; }
 ============================================================ */
 #hero{
   min-height:100svh;
-  display:flex; align-items:center; justify-content:center;
-  padding:60px 26px;
+  display:flex; align-items:flex-start; justify-content:center;
+  /* the hanging lanterns end at ~31% of the height on phones (the background scales with the height),
+     so the content starts just below them; the Bismillah never sits among the lanterns */
+  padding:35svh 26px 120px;
   background-image:url('/assets/images/hero-bg.jpg');
   background-size:cover;
   background-position:center center;
 }
-#hero .inner{ padding-top:10px; }
 .bismillah{
   font-family:var(--font-arabic);
   font-size:26px;
@@ -293,35 +295,36 @@ h1,h2,h3{ margin:0; font-weight:500; }
   margin-bottom:28px;
   direction:rtl;
 }
-.monogram{
-  margin:-6px auto 14px;
-  width:min(176px,46vw);
-}
-.monogram-logo{ display:block; width:100%; height:auto; overflow:visible; }
-.mono-letters text{
-  font-family:var(--font-display);
-  font-size:128px;
-  font-weight:500;
-  text-anchor:middle;
-  fill:var(--copper-deep);
-}
-.mono-flourish path{ stroke:var(--copper); stroke-width:1.8; }
-.mono-gap path{ stroke:#F1E8F8; stroke-width:5.5; }
-.hero-names{
-  font-size:clamp(40px,11vw,58px);
-  line-height:1.15;
-  color:var(--copper-deep);
+.namemark{ margin:2px auto 0; }
+.nm-names{
+  margin:0;
+  font-family:var(--font-names);
   font-weight:700;
-  letter-spacing:0.03em;
+  font-size:clamp(60px,18vw,80px);
+  line-height:1;
 }
-.hero-amp{
-  display:block;
-  font-style:italic;
-  font-weight:400;
-  font-size:0.5em;
-  color:var(--copper);
-  margin:6px 0;
+.nm-line{ display:block; position:relative; width:max-content; margin:0 auto; }
+.nm-bride{ transform:translateX(-24%); }
+.nm-groom{ margin-top:-0.04em; transform:translateX(10%); }
+.nm-word{
+  display:inline-block;
+  padding:0 0.05em;
+  background:linear-gradient(172deg, #7446A8 0%, #4A2A6E 38%, #2C1644 58%, #5B3282 100%);
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 2px rgba(58,35,82,0.20));
 }
+.nm-heart{
+  position:absolute; left:100%; top:4%;
+  width:1.2em; height:auto;
+  margin-left:-0.16em;
+  overflow:visible;
+}
+.nm-heart path{ stroke:var(--copper-deep); stroke-width:2.3; }
+.nm-divider{ display:block; width:156px; height:auto; margin:16px auto 0; overflow:visible; }
+.nm-divider path{ stroke:var(--copper); stroke-width:1.2; }
+.nm-divider circle{ fill:var(--copper); }
+.nm-divider .nm-star{ fill:var(--copper-deep); stroke:none; }
 .hero-tagline{
   margin-top:28px;
   font-style:italic;
@@ -355,6 +358,15 @@ h1,h2,h3{ margin:0; font-weight:500; }
   z-index:2;
 }
 .scroll-cue span{ font-size:18px; line-height:1; color:var(--copper-deep); animation:bob 2.4s ease-in-out infinite; }
+/* short phones (iPhone SE and similar): tighter hero so everything fits between the lanterns and the cue */
+@media (max-height:760px){
+  .bismillah{ font-size:23px; margin-bottom:12px; }
+  .nm-names{ font-size:min(16vw,62px); }
+  .nm-divider{ width:140px; margin-top:10px; }
+  .hero-tagline{ margin-top:16px; font-size:16px; }
+  .hero-date{ margin-top:10px; font-size:17px; }
+  .scroll-cue{ bottom:16px; font-size:12.5px; letter-spacing:0.2em; padding:7px 14px 8px 17px; }
+}
 @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(6px);} }
 
 /* ============================================================
@@ -502,7 +514,15 @@ h1,h2,h3{ margin:0; font-weight:500; }
   display:flex; align-items:center; justify-content:center;
   padding:150px 26px 120px;
 }
-.closing-names{ font-size:clamp(30px,8vw,40px); color:var(--ink); letter-spacing:0.04em; font-weight:700; }
+.closing-names{
+  font-family:var(--font-names);
+  font-size:clamp(42px,12vw,52px); line-height:1.1; font-weight:700;
+  background:linear-gradient(172deg, #7446A8 0%, #4A2A6E 40%, #2C1644 60%, #5B3282 100%);
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent;
+  padding:0 0.05em;
+}
+.closing-amp{ font-family:var(--font-display); font-style:italic; font-weight:500; font-size:0.62em; }
 .closing-date{ font-size:16px; letter-spacing:0.3em; color:var(--copper-deep); margin:16px 0; font-weight:700; }
 .closing-tag{ font-style:italic; font-size:14px; letter-spacing:0.1em; color:var(--ink-faint); }
 
