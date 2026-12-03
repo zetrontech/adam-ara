@@ -358,8 +358,8 @@ h1,h2,h3{ margin:0; font-weight:500; }
   z-index:2;
 }
 .scroll-cue span{ font-size:18px; line-height:1; color:var(--copper-deep); animation:bob 2.4s ease-in-out infinite; }
-/* short phones (iPhone SE and similar): tighter hero so everything fits between the lanterns and the cue */
-@media (max-height:760px){
+/* short screens (iPhone SE, most phones' browser area with toolbars, 412x780 Android Chrome): tighter hero so everything fits between the lanterns and the cue */
+@media (max-height:820px){
   .bismillah{ font-size:23px; margin-bottom:12px; }
   .nm-names{ font-size:min(16vw,62px); }
   .nm-divider{ width:140px; margin-top:10px; }
