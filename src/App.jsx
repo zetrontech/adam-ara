@@ -19,8 +19,6 @@ const run = (s) =>
     if (!s.src) resolve()
   })
 
-const onVercel = typeof location !== 'undefined' && location.hostname.endsWith('.vercel.app')
-
 export default function App() {
   const started = useRef(false)
   useEffect(() => {
@@ -37,11 +35,9 @@ export default function App() {
   return (
     <>
       <Page />
-      {!onVercel && (
-        <div style={{ background: '#E2D3EE', padding: '14px 0 26px', textAlign: 'center', fontSize: 10, letterSpacing: '.28em', textTransform: 'uppercase', color: 'rgba(58,35,82,.6)', fontFamily: 'sans-serif' }}>
-          <Credit />
-        </div>
-      )}
+      <div style={{ background: '#E2D3EE', padding: '14px 0 26px', textAlign: 'center', fontSize: 10, letterSpacing: '.28em', textTransform: 'uppercase', color: 'rgba(58,35,82,.6)', fontFamily: 'sans-serif' }}>
+        <Credit />
+      </div>
     </>
   )
 }
