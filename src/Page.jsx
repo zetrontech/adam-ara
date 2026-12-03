@@ -38,7 +38,7 @@ export default function Page() {
             <div className="hero-tagline reveal">{W.tagline}</div>
             <div className="hero-date reveal">{W.dateDots}</div>
           </div>
-          <div className="scroll-cue reveal"><span>↓</span>SCROLL TO DISCOVER</div>
+          <div className="scroll-cue"><span>↓</span>SCROLL TO DISCOVER</div>
           <div className="butterfly bfly-drift" style={{ top: '50%', left: '7%', width: '34px' }} id="bfly-hero"></div>
         </section>
 

@@ -358,6 +358,10 @@ h1,h2,h3{ margin:0; font-weight:500; }
   z-index:2;
 }
 .scroll-cue span{ font-size:18px; line-height:1; color:var(--copper-deep); animation:bob 2.4s ease-in-out infinite; }
+/* fades in on its own once the card opens: it sits too low on short screens for the scroll-reveal observer */
+.scroll-cue{ opacity:0; }
+#page.visible .scroll-cue{ animation:cueIn 1s var(--ease) 1.4s forwards; }
+@keyframes cueIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:translateY(0); } }
 /* short screens (iPhone SE, most phones' browser area with toolbars, 412x780 Android Chrome): tighter hero so everything fits between the lanterns and the cue */
 @media (max-height:820px){
   .bismillah{ font-size:23px; margin-bottom:12px; }
